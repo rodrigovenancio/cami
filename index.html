@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pega a Ruth!</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#14101f;color:#fff;font-family:"Courier New",monospace;font-weight:bold;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0 max(14px,env(safe-area-inset-bottom))}
+#stage{position:relative;height:min(64dvh,133vw);aspect-ratio:3/4;border:3px solid #fff;background:#000}
+#game{width:100%;height:100%;image-rendering:pixelated;display:block}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,8,25,.72);text-align:center;padding:12px}
+.hidden{display:none!important}
+button.big{font:inherit;font-size:22px;padding:14px 28px;background:#ffd23f;color:#222;border:4px solid #fff;box-shadow:0 5px 0 #a07800;cursor:pointer}
+button.big:active{transform:translateY(4px);box-shadow:0 1px 0 #a07800}
+#msg{font-size:15px;max-width:90%}
+#sub{font-size:13px;color:#ffd23f}
+#deliver{display:flex;flex-direction:column;align-items:center}
+#deliver img{image-rendering:pixelated;display:block}
+#man{height:25dvh;max-height:42vw}
+#cake{height:22dvh;max-height:38vw;margin-top:-9dvh;position:relative}
+#win h1{font-size:24px;margin:0;color:#ffd23f;text-shadow:2px 2px 0 #c0392b}
+#pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:4px}
+#pad button{background:#3b3358;border:3px solid #fff;color:#fff;font-size:26px;padding:0}
+#pad button.on{background:#ffd23f;color:#222}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="240" height="320"></canvas>
+  <div id="start" class="overlay">
+    <button id="btnStart" class="big">Começar</button>
+    <div id="msg">Faça a Nina pegar a Ruth</div>
+    <div id="sub">🔊 Aumente o som</div>
+  </div>
+  <div id="win" class="overlay hidden">
+    <div id="deliver"><img id="man" src="assets/blindado.png" alt=""><img id="cake" src="assets/cake.png" alt="Bolo"></div>
+    <h1>Feliz Aniversário!!!</h1>
+    <button id="btnAgain" class="big" style="font-size:14px;padding:8px 16px">Jogar de novo</button>
+  </div>
+</div>
+<div id="pad">
+  <span></span><button data-d="up">▲</button><span></span>
+  <button data-d="left">◀</button><span></span><button data-d="right">▶</button>
+  <span></span><button data-d="down">▼</button><span></span>
+</div>
+<canvas id="fx"></canvas>
+<script src="game.js"></script>
+</body>
+</html>

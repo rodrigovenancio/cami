@@ -1,0 +1,6 @@
+.DS_Store
+.venv/
+# originais (o jogo usa só a pasta assets/)
+/*.png
+/*.jpeg
+/*.mp3
